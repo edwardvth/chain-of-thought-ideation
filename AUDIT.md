@@ -101,3 +101,77 @@ These read numbers off the paper's tables; the authors do not state them.
 - Figures 2-4 were read only through the paper's text; the plots themselves were not inspected in the PDF.
 - Line refs were taken from one read of `paper.txt`. 19 of them were spot-checked against the file after writing
   and matched; the rest were not re-checked one by one.
+
+## Round 2 (2026-12-07)
+
+Independent re-check. The PDF was downloaded fresh from arXiv (v1, the only version, 38 pages) and extracted with
+`pdftotext -layout`, which gives the same 1,657 lines the notes cite. Every page was read, including Table 2,
+Appendices A-F with all prompts, and Figures 2-4 as rendered images (PDF pages 10, 13, 14). `p.N` = PDF page.
+
+### A. Changes
+
+| # | File | What was wrong | Paper text that justifies the change | Fix |
+|---|---|---|---|---|
+| 1 | SKILL.md, "Long lists" | Said the authors "restated the requirements each time". The paper says the target market, and does not say "each time". | "It also helped ensure that the model did not stray away from the initial prompt and focused on college market ideas. Earlier tests that did not explicitly reprompt the target market indicated that the ideas became less and less relevant." (p.9, L358-361) | Now "restated the target market as they went", with the quote "became less and less relevant". |
+| 2 | SKILL.md, "pool runs that use different prompts" | Sat under "From the paper" but told the reader which three prompts to pool. The paper never says which to combine. Also called them "the best single-step prompts", but four modifier variants score between them (0.354, 0.354, 0.367, 0.368). | "an attractive option might involve combining multiple strategies and picking the most diverse ideas" (p.13, L525-526); "generating smaller pools of ideas with different prompting strategies and then combining these pools, an attractive strategy" (p.16, L591-592). No strategy is named and no combined pool is scored. Table 2 (p.11). | States that the authors do not say which prompts to combine and did not score a combined pool; the three prompts are now labeled "Our pick" and described as bare persona openers that scored below the plain prompt. |
+| 3 | SKILL.md, step 4 | `"pick the top 10"` was in quote marks but is not the paper's wording. | "Then, give your final top 10 ideas a name and combine it with a product description." (p.30-31, L1292-1294) | Quote changed to "final top 10". |
+| 4 | paper-notes.md, section 3 | Round 1 open item: Figure 2 not inspected. Its legend disagrees with Table 2 on two values. | Figure 2 legend (p.10): "3. Creative Entrepreneur (0.347)", "8. Brainstorming (0.396)". Table 2 (p.11): 0.348 and 0.393. | Added a Figure 2 note recording both differences. Skill numbers stay on Table 2. |
+| 5 | paper-notes.md, section 5 | Round 1 open item: Figure 3 not inspected. Also missing: the paper never prints the prompt used for the 30-idea increments, which the skill's long-list rule leans on. | Figure 3 (p.13), title "Cosine Similarity of Ideas Over Time, Lower is Better"; text at L497-510. Prompts shown for the test are the 100-idea ones only (p.12, L466-491). | Added a labeled "Our reading of Figure 3" (approximate axis readings) and a "Not printed" line. |
+| 6 | paper-notes.md, section 6 | Round 1 open item: Figure 4 not inspected. | Figure 4 (p.14), "Average Idea Similarity Between Strategies"; "Figure 4 below suggests that the overlap between ideas from multiple strategies is small." (p.13, L526-527) | Added a labeled "Our reading of Figure 4": which pools are shown, and that the CoT pool is the least similar to the other GPT-4 pools by color. No numbers are given because the figure prints none. |
+| 7 | paper-notes.md, section 8 | Said Kornish & Ulrich is "cited in the text as 2009". The text uses both years. | "(see Kornish and Ulrich 2011)" (p.2, L89); "Kornish & Ulrich 2009 propose" (p.8, L309); reference list 2011 (p.16, L625). | Reworded. This also corrects round 1's section E, which said "2009 in the text and 2011 in the references". |
+| 8 | paper-notes.md, header | Did not say how `paper.txt` was made, so the line refs could not be reproduced. | - | Added: `pdftotext -layout`, arXiv v1, 38 pages. |
+
+SKILL.md is 102 lines (was 100).
+
+### B. Checked and found correct
+
+Prompt template
+- SKILL.md template, with `{THING}` = product, `{N}` = 100 and `{REQUIREMENTS}` = the three requirement sentences,
+  is word-for-word the Chain of Thought prompt on p.12 (L478-491), checked by script after collapsing line wraps.
+  The same text is in Appendix D (p.20, L759-778). Step line breaks match the PDF's layout.
+- Base and CoT prompts in notes section 2 are word-for-word (p.12, L468-491).
+
+SKILL.md numbers and quotes
+- 35 prompts (L109, L198). Table 2 has 38 rows; minus the student pool and the two Girotra et al. pools leaves 35.
+- 0.255 CoT, 0.377 base, 0.243 students (Table 2, p.11). "most diverse of the prompts": abstract, L33-34.
+- N = 100 per run (L200-201). 40-80 words, `Name: description` (L489-491).
+- "deemed the ideas bold enough without modification", ~15% removed (p.12, L493-495).
+- Strongest 100-500, negligible by 750-800 (p.12, L497-500); "diminishing returns" (p.13, L505).
+- ~1,200 ideas, increments of 30, history kept (p.9, L354-357). Continue in the same context (Appendix A, L655-656).
+- Common ideas early; longer requests "could be beneficial" (Appendix B, p.18, L664-666).
+- Persona and modifier figures: Steve Jobs 0.368 -> 0.371, 0.381, 0.387, 0.411, 0.397; Creative Entrepreneur 0.348 ->
+  0.354, 0.354, 0.393, 0.400, 0.380; Entrepreneur 0.406 -> 0.368, 0.367, 0.390, 0.386, 0.392; Creative AI 0.359. Each
+  matched to its Appendix D prompt, including which closing sentence belongs to which "Mod #".
+- Tipping 0.374, turn off 0.375, emotional appeals 0.370, say please 0.383, HBR 0.387, Stanford 0.392, previous
+  top ideas 0.403, cosine information 0.432. Significance "at ~0.01" (p.9, L376-377).
+- "Diversity can be obtained by sacrificing idea quality." (p.15, L558). "human supervision" (p.16, L597).
+  "might be GPT-4 specific", "likely to lead to another ranking" (p.15, L568-569).
+- Hybrid brainstorming 0.393, 1x100 (L441, L1256). Identical at 0.8, sewing-kit example 0.82 (L273-274, L288-294,
+  L317-320).
+- Everything under "Our additions" is labeled as ours and none of it is presented as a finding.
+
+paper-notes.md
+- All 38 Table 2 values against p.11, and against the Appendix D "Cosine similarity" column.
+- Every line ref in the file was opened and matched to its quote or fact (round 1 had spot-checked 19). 69 quoted
+  passages were also checked by script against the extraction; all are verbatim. Three sit in table cells that
+  the extraction splits across columns ("Lowest Cosine Add", its comment, "Almost identical") and were checked
+  by eye.
+- Model and settings (L344-346), CoT on gpt4-1106-preview and the unreported cross-checks (Appendix A, L650-659),
+  metric and embedding model (L347-351), human baseline (L193-196, L237-238), hybrid brainstorming procedure
+  (L205-211) and its 120-vs-40 mismatch (L209 vs L1286), opportunity-space estimate 3,700 / 4,700 and 13.8% /
+  11.7% (L517-520), common ideas 30, 30, 25 of 1,200 (L669-689), all limitations (L535-571), section 8 citations.
+- The 32% arithmetic: (0.377 - 0.255) / 0.377 = 32.4%. Not a figure in the paper, and the notes say so.
+- SSRN id 4708466 resolves to this paper (search result; SSRN itself blocks automated fetches).
+
+### C. Looked at and left alone
+
+- "Don't stack extras into one prompt" and "What did not help" are headings we wrote over Table 2 numbers. The
+  text under each gives the numbers and says where results were mixed or within noise, so nothing is overstated.
+- Emotional appeals (0.370) is listed under "did not help" while Steve Jobs (0.368) is listed as a pooling option.
+  Both are within about 0.01 of base. The notes already say this ("at the edge of the ~0.01").
+- Group 1 in the paper's list says "seven successful ideas" (L215) while the printed Previous Top Ideas prompt
+  has five. The skill does not use this, so it is not recorded in the notes.
+
+### D. Not verified
+
+- Figure 3 and Figure 4 readings are by eye from the rendered pages. The paper prints no data behind either plot.

@@ -4,8 +4,9 @@ Lennart Meincke, Ethan Mollick, Christian Terwiesch. Working paper, The Wharton 
 - arXiv: https://arxiv.org/abs/2402.01727
 - SSRN: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4708466
 
-Line refs (`L123`) point to the plain-text extraction of the PDF, `paper.txt` (1,657 lines). Quotes are verbatim,
-including the paper's own typos. Anything marked **Our reading** is an inference from the paper's tables, not a
+Line refs (`L123`) point to the plain-text extraction of the PDF, `paper.txt` (1,657 lines), made with
+`pdftotext -layout` from arXiv v1, the only version posted (38 pages). Page refs (`p.13`) are PDF pages. Quotes
+are verbatim, including the paper's own typos. Anything marked **Our reading** is an inference from the paper's tables, not a
 statement the authors make.
 
 ## 1. What was tested
@@ -98,6 +99,11 @@ Appendix D also lists "Lowest Cosine Add", 0.144, 1x100: "Starting with one rand
 the lowest impact on cosine similarity (Done programmatically)" (L753-755). It is a selection procedure, not a
 prompt.
 
+**Figure 2** (p.10) is a density plot of pairwise similarity for nine pools. The student and CoT curves sit
+to the left of all the others, which bunch together. Its legend prints two values that differ from Table 2:
+Creative Entrepreneur 0.347 (Table 2: 0.348) and "Brainstorming" 0.396 (Table 2, Hybrid Brainstorming: 0.393). The
+paper does not explain the difference. The skill uses the Table 2 values.
+
 **What the authors say about these results**
 
 - "the highest variance for ideas is still achieved by groups of students, with CoT coming in at a close second"
@@ -166,6 +172,13 @@ comment on this result.
 - "Figure 3 suggests diminishing returns ... The higher initial similarity might be caused by lower entropy at
   the start which increases after a number of ideas have been generated." (L505-507). The y-axis is each new
   idea's highest similarity to any earlier idea, exponentially smoothed, alpha 0.5 (L337-341, L509-510).
+- **Our reading of Figure 3** (p.13; values read off the axes, so approximate). Title: "Cosine Similarity of Ideas
+  Over Time, Lower is Better". Both trendlines climb from just under 0.5 at the first ideas to about 0.7 by
+  idea 500 and about 0.75 by idea 1,000, which is close to the paper's 0.8 "identical" threshold. The CoT
+  trendline is below the base one from the start, the gap is widest between roughly idea 100 and 500, and the
+  two meet at about idea 700-800. This matches the text. The dots are noisy and the two prompts overlap a lot.
+- Not printed: the paper shows only the 100-idea prompts for this test (L466-491). It does not print the
+  follow-up message used for each 30-idea increment or the wording used to "reprompt the target market".
 - Size of the idea space: "we estimate the average size of the opportunity space for our base prompt is around
   3700 ideas with 13.8% of ideas being repetitive. For Chain of Thought it is around 4700 with around 11.7% of
   ideas considered the same." (L517-520). This is a mark-and-recapture style estimate after Kornish & Ulrich
@@ -194,6 +207,13 @@ prompt is largest (100-500) and where it disappears (~750-800), in a single sess
   relatively low. This makes hybrid prompting, i.e., generating smaller pools of ideas with different prompting
   strategies and then combining these pools, an attractive strategy." (L590-592). The paper does not say which
   strategies to combine and did not measure a combined pool.
+- **Our reading of Figure 4** (p.14; a heat map with no printed values, so this is by color only). 38 pools are
+  shown: every Table 2 row except Cosine Information, plus Lowest Cosine. Among the GPT-4 prompt pools, the
+  CoT row is visibly the darkest (least similar to the other pools). The lightest block (most similar to each
+  other) is roughly Entrepreneur, HBR, Please, Base, Sama Wants, Steve Jobs, Tipping, Turn Off and the two Girotra
+  pools. Student Ideas and Lowest Cosine are darker than every GPT-4 prompt pool. So the figure gives the most
+  support to combining a CoT pool with a pool from another prompt, and the least to combining the base prompt
+  with those close variants. The authors do not draw this distinction; they say only that overlap "is small".
 - Human supervision: "When done so with human supervision, this should allow for more, better, (and if prompted
   correctly) also more diverse ideas." (L597-598)
 - Humans still ahead: "humans still seem to have a slight advantage in coming up with diverse ideas compared to
@@ -229,8 +249,8 @@ prompt is largest (100-500) and where it disappears (~750-800), in a single sess
   are too similar to each other, see Dell'Acqua et al 2023)" (L70-72).
 - Girotra et al. (2023): "GPT-4 generated ideas are generally well-received by consumers" (L369-370). Source of
   the student idea pool and of the temperature settings (L194-195, L345).
-- Kornish & Ulrich (2011; cited in the text as 2009): source of the exhaustion idea and of the unique-idea
-  estimate (L89, L309-311).
+- Kornish & Ulrich (2011 in the introduction and reference list, L89, L625; "2009" in the methodology, L309,
+  L324): source of the exhaustion idea and of the unique-idea estimate (L89, L309-311).
 - Wei et al. (2022): CoT "has been found to be highly effective in other LLM applications such as solving
   mathematical problems" (L114-116).
 

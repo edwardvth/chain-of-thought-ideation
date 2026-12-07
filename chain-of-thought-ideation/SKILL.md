@@ -49,15 +49,17 @@ step by step!
   was strongest between 100 and 500 ideas and negligible by about 750-800. The paper names no ideal number; it
   shows diminishing returns. Past ~750 ideas in one session, CoT is not buying anything over a plain prompt.
 - **Long lists: continue the same session.** For ~1,200 ideas the authors generated in increments of 30 with
-  all earlier ideas kept in context, and restated the requirements each time, because without that the ideas
-  drifted off the brief. If output is cut off, continue in the same context; don't restart.
+  all earlier ideas kept in context, and restated the target market as they went, because in earlier tests
+  without that the ideas "became less and less relevant". If output is cut off, continue in the same context;
+  don't restart.
 - **The most common ideas come early in a fresh request.** The authors suggest longer, more exhaustive requests
   for this reason. Expect repeats across fresh runs.
 - **For more breadth, pool runs that use different prompts.** Overlap between pools from different strategies
   was small, so the authors call generating smaller pools with different prompting strategies and combining
-  them "an attractive strategy". The best single-step prompts in their table: "You are an extremely creative
-  entrepreneur looking to generate new {THING} ideas." (0.348), "You are an AI looking to..." (0.359),
-  "You are Steve Jobs looking to..." (0.368); plain prompt 0.377. Run these as separate pools, then combine.
+  them "an attractive strategy". They do not say which prompts to combine and did not score a combined pool.
+  Our pick, from their table, is the bare persona openers that scored below the plain prompt (0.377): "You are
+  an extremely creative entrepreneur looking to generate new {THING} ideas." (0.348), "You are an AI looking
+  to..." (0.359), "You are Steve Jobs looking to..." (0.368). Run each as its own pool, then combine.
 - **Don't stack extras into one prompt.** CoT combined with a persona was not tested. Where the study stacked
   modifiers onto a persona ("most novel ideas the world has ever seen", "extremely important that these ideas
   be good", "diverse and bold"), results were mixed: Steve Jobs 0.368 -> 0.371-0.411 and creative entrepreneur
@@ -82,8 +84,8 @@ step by step!
 - **Step 4, shortlist.** After step 3, score against the user's real constraints (budget, skills, time,
   audience, rules they've set) and return the top 5-10 with one line on why each was picked. The full step 3
   list stays the main deliverable. The paper gives no evidence on how well a model selects ideas, and its one
-  strategy with a model-run "pick the top 10" stage (hybrid brainstorming, 0.393) came out less diverse than
-  the plain prompt.
+  strategy where the model picks a "final top 10" (hybrid brainstorming, 0.393) came out less diverse than the
+  plain prompt.
 - **Show the step 2 changes.** Report how many titles changed, with a few before -> after examples. This is how
   to tell a skipped step 2, which the paper treats as a failed run.
 - **Merging runs.** Drop ideas that match one already in the pool. The paper counted two ideas as identical at
