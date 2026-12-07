@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+This license covers the skill text and notes written for this repository
+(SKILL.md, the reference notes, the audit log and the README). It does not
+cover the paper they describe: "Prompting Diverse Ideas: Increasing AI Idea
+Variance" (Meincke, Mollick and Terwiesch, 2024) belongs to its authors and is
+not included in or redistributed by this repository. Passages quoted from the
+paper, including its prompts, remain the authors' and appear here for
+reference and commentary.
